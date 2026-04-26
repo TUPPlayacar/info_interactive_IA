@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Análisis Didáctico | IA en el Aula - Manual del Marchante</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f4f6f9;
+            color: #1e2a32;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* ========= SIDEBAR MODERNA (SOLO ICONOS + TOOLTIP DESLIZANTE) ========= */
+        .sidebar-container {
+            width: 85px;
+            position: fixed;
+            height: 100vh;
+            z-index: 1050;
+            background: #ffffff;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+        }
+
+        .mcd-menu {
+            list-style: none;
+            padding: 20px 0 20px 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            height: 100%;
+            justify-content: flex-start;
+        }
+
+        .menu-spacer {
+            flex: 1;
+        }
+
+        .mcd-menu li {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mcd-menu li a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            width: 52px;
+            height: 52px;
+            background: #f8f9fc;
+            border-radius: 18px;
+            color: #5f6c7a;
+            transition: all 0.25s ease;
+            font-size: 26px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .mcd-menu li a i {
+            font-size: 26px;
+            width: auto;
+            margin: 0;
+        }
+
+        .mcd-menu li a.active {
+            background: #e67e22;
+            color: white;
+            box-shadow: 0 6px 12px rgba(230,126,34,0.25);
+        }
+
+        .mcd-menu li:hover > a {
+            background: #f0e9e3;
+            color: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .menu-tooltip {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: #2c3e4e;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 28px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            pointer-events: none;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+            text-align: center;
+            line-height: 1.3;
+        }
+        .menu-tooltip small {
+            font-size: 10px;
+            font-weight: normal;
+            display: block;
+            opacity: 0.8;
+        }
+        .mcd-menu li:hover .menu-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 85px;
+            padding: 20px 30px;
+            transition: all 0.2s;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f2027, #2c5364);
+            color: white;
+            text-align: center;
+            padding: 32px 20px;
+            border-radius: 32px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 45px 0 25px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        .title-estrategia { color: #c0392b; }
+        .title-fundamentos { color: #2c7da0; }
+        title-analisis { color: #2e7d32; }
+        .title-aplicabilidad { color: #e67e22; }
+        .title-exito { color: #b68b40; }
+
+        .estrategia-grid, .fundamentos-grid, .plan-grid, .exito-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card-custom {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.25s ease, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .estrategia-card {
+            border-left: 6px solid #dc3545;
+            background: #fff8f8;
+        }
+        .fundamento-card {
+            border-left: 6px solid #2c7da0;
+            background: #f4fafd;
+        }
+        .plan-item {
+            border-left: 6px solid #e67e22;
+            background: #fffaf3;
+        }
+        .exito-card {
+            border-left: 6px solid #f4b942;
+            background: #fffcf0;
+        }
+
+        /* Acordeón para análisis didáctico */
+        .analisis-accordion-item {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border-left: 6px solid #2e7d32;
+            transition: all 0.2s;
+        }
+        .step-header {
+            padding: 18px 24px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            background: #ffffff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            transition: background 0.2s;
+        }
+        .step-header:hover {
+            background: #f0f9ef;
+        }
+        .step-header strong {
+            color: #1e4a2a;
+            font-size: 1.05rem;
+        }
+        .toggle-icon {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        .step-details {
+            background: #fefef5;
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.2s;
+            border-top: 1px solid #e0e8cf;
+        }
+        .step-details.show {
+            max-height: 900px;
+            padding: 20px 24px 24px 24px;
+        }
+        .detail-block {
+            background: #f8fdf6;
+            padding: 14px 18px;
+            border-radius: 20px;
+            margin: 12px 0;
+            border-left: 4px solid #88b04b;
+        }
+        .survey-example {
+            background: #ecf3e8;
+            border-radius: 20px;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .tip-auditoria {
+            background: #eef4fc;
+            border-radius: 16px;
+            padding: 12px;
+            border-left: 4px solid #2c5364;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            background: #1c3c46;
+            color: #f0ede8;
+            margin-top: 60px;
+            border-radius: 32px 32px 0 0;
+        }
+
+        .modal-creditos .modal-content {
+            border-radius: 28px;
+            border: none;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .modal-creditos .modal-header {
+            background: linear-gradient(120deg, #1e2f3a, #2c5364);
+            color: white;
+            border-bottom: none;
+        }
+        .modal-creditos .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+        .credito-item {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #e0d6cc;
+        }
+        .credito-icon {
+            width: 38px;
+            color: #e67e22;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar-container { width: 70px; }
+            .main-content { margin-left: 70px; padding: 15px; }
+            .step-header { padding: 14px 18px; }
+        }
+        @media (max-width: 576px) {
+            .section-title { font-size: 1.5rem; }
+        }
+        .text-center { text-align: center; }
+        .fa, i { margin-right: 0px; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar-container">
+    <nav>
+        <ul class="mcd-menu">
+            <li><a href="#" class="active"><i class="fa fa-home"></i></a><span class="menu-tooltip"><strong>Inicio</strong><small>Análisis IA</small></span></li>
+            <li><a href="#estrategia"><i class="fa fa-lightbulb-o"></i></a><span class="menu-tooltip"><strong>Estrategia</strong><small>IA en aula</small></span></li>
+            <li><a href="#fundamentos"><i class="fa fa-book"></i></a><span class="menu-tooltip"><strong>Fundamentos</strong><small>Teoría & aprendizaje</small></span></li>
+            <li><a href="#analisis"><i class="fa fa-puzzle-piece"></i></a><span class="menu-tooltip"><strong>Análisis</strong><small>Proceso & aplicabilidad</small></span></li>
+            <li><a href="#plan"><i class="fa fa-gears"></i></a><span class="menu-tooltip"><strong>Plan</strong><small>Acción didáctica</small></span></li>
+            <li class="menu-spacer"></li>
+            <li id="profileHoverItem"><a href="javascript:void(0);"><i class="fa fa-user-circle-o"></i></a><span class="menu-tooltip"><strong>Créditos</strong><small>Autor & Docente</small></span></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="main-content">
+    <header>
+        <h1>🤖 Inteligencia Artificial en el Aula</h1>
+        <p>Estrategia didáctica para fomentar pensamiento crítico, autonomía y ética digital</p>
+    </header>
+
+    <div class="container-fluid px-0">
+
+        <!-- SECCIÓN ESTRATEGIA Y CONTEXTUALIZACIÓN (Rojo) -->
+        <section id="estrategia">
+            <h2 class="section-title title-estrategia">🎯 Estrategia seleccionada: IA en el aula</h2>
+            <div class="estrategia-grid">
+                <div class="card-custom estrategia-card" data-desc="Uso de herramientas como ChatGPT, asistentes de IA, generadores de contenido para potenciar el aprendizaje activo.">
+                    <strong>🧠 Uso de Inteligencia Artificial</strong>
+                    <p style="margin-top: 8px; font-size:0.85rem;">Aprendizaje basado en problemas, investigación guiada y producción con apoyo de IA.</p>
+                </div>
+                <div class="card-custom estrategia-card" data-desc="Nivel: Media superior / superior. Asignatura: Tecnología o transversal. Estudiantes con habilidades digitales básicas.">
+                    <strong>📚 Contextualización</strong>
+                    <p style="margin-top: 8px; font-size:0.85rem;">Media superior / superior – Asignatura transversal. Necesidad: mejorar autonomía y pensamiento crítico ante la IA.</p>
+                </div>
+                <div class="card-custom estrategia-card" data-desc="Acceso a internet y dispositivos. Docente guía el uso ético de la IA. Reglas claras contra dependencia excesiva.">
+                    <strong>⚙️ Condiciones ideales</strong>
+                    <p style="margin-top: 8px; font-size:0.85rem;">Internet, dispositivos, guía docente y reglas claras para evitar plagio.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUNDAMENTOS TEÓRICOS Y TIPOS DE APRENDIZAJE (Azul) -->
+        <section id="fundamentos">
+            <h2 class="section-title title-fundamentos">📖 Fundamentación teórica</h2>
+            <div class="fundamentos-grid">
+                <div class="card-custom fundamento-card">
+                    <h3>🧩 Constructivismo</h3>
+                    <p>Piaget: aprendizaje activo, construcción del conocimiento mediante interacción con problemas reales usando IA.</p>
+                </div>
+                <div class="card-custom fundamento-card">
+                    <h3>🤝 Socioconstructivismo</h3>
+                    <p>Vygotsky: colaboración y mediación de herramientas (IA como artefacto cultural) en la Zona de Desarrollo Próximo.</p>
+                </div>
+                <div class="card-custom fundamento-card">
+                    <h3>🌐 Conectivismo</h3>
+                    <p>Siemens: aprendizaje en red, uso de tecnología como extensión cognitiva, actualización constante de información.</p>
+                </div>
+                <div class="card-custom fundamento-card">
+                    <h3>🎯 Aprendizajes promovidos</h3>
+                    <p>Autónomo, significativo, pensamiento crítico, resolución de problemas y toma de decisiones informada.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANÁLISIS DIDÁCTICO (Acordeón estilo ruta crítica) -->
+        <section id="analisis">
+            <h2 class="section-title title-estrategia" style="color:#2e7d32;">🔍 Análisis didáctico completo</h2>
+            <div class="analisis-timeline" id="accordionAnalisis">
+                <div class="analisis-accordion-item">
+                    <div class="step-header"><strong>📌 1. Proceso didáctico (objetivos, contenidos, métodos, evaluación)</strong><span class="toggle-icon">+</span></div>
+                    <div class="step-details">
+                        <p><strong>Objetivos:</strong> Desarrollar pensamiento crítico, fomentar aprendizaje autónomo, usar IA como apoyo (no sustitución).</p>
+                        <p><strong>Contenidos:</strong> Herramientas de IA, evaluación de información, ética digital, producción de textos/código/proyectos.</p>
+                        <p><strong>Métodos y técnicas:</strong> Aprendizaje basado en problemas, investigación guiada con IA, producción colaborativa.</p>
+                        <p><strong>Evaluación:</strong> Rúbricas, evidencias de proceso, evaluación formativa y portafolio digital.</p>
+                        <div class="tip-auditoria">💡 Ejemplo: El alumno usa IA para generar hipótesis, pero debe verificar fuentes y entregar reflexión personal.</div>
+                    </div>
+                </div>
+                <div class="analisis-accordion-item">
+                    <div class="step-header"><strong>📏 2. Aplicabilidad y condiciones</strong><span class="toggle-icon">+</span></div>
+                    <div class="step-details">
+                        <p><strong>Funciona mejor cuando:</strong> hay acceso a internet y dispositivos, el docente diseña actividades con andamiaje, se establecen normas claras de uso ético de IA.</p>
+                        <p><strong>Limitaciones:</strong> Dependencia excesiva de la IA, riesgo de plagio, brecha digital, resistencia docente.</p>
+                        <div class="survey-example">
+                            <strong>✅ Estrategias para mitigar:</strong> Capacitación docente, uso de detectores de originalidad, promover la reflexión metacognitiva.
+                        </div>
+                    </div>
+                </div>
+                <div class="analisis-accordion-item">
+                    <div class="step-header"><strong>📈 3. Resultados esperados y evidencias</strong><span class="toggle-icon">+</span></div>
+                    <div class="step-details">
+                        <p>Estudiantes más críticos y autónomos, trabajos de mayor calidad, uso ético de la tecnología.</p>
+                        <p><strong>Evidencias:</strong> Proyectos finales, portafolio digital, participación activa en foros, reflexiones escritas, coevaluación.</p>
+                        <div class="tip-auditoria">📊 Indicadores de logro: 85% de alumnos capaz de contrastar información generada por IA y mejorar producciones.</div>
+                    </div>
+                </div>
+                <div class="analisis-accordion-item">
+                    <div class="step-header"><strong>⚖️ 4. Postura crítica del docente</strong><span class="toggle-icon">+</span></div>
+                    <div class="step-details">
+                        <p><strong>Sí implementaría esta estrategia, pero con control pedagógico.</strong> Porque potencia el aprendizaje actual, desarrolla competencias digitales clave y responde al contexto moderno. Requiere capacitación docente y evitar el uso pasivo de la IA. Se debe fomentar la verificación y el análisis ético.</p>
+                        <div class="survey-example">
+                            <strong>🎯 Decisión fundamentada:</strong> La IA no es un fin, sino una herramienta mediadora. El rol del profesor es clave para diseñar experiencias que desafíen el pensamiento crítico.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RÚBRICA DE EVALUACIÓN (como complemento en acordeón extra o tabla) -->
+        <section>
+            <h2 class="section-title title-aplicabilidad" style="color:#8e44ad;">📋 Rúbrica de evaluación (Criterios IA)</h2>
+            <div class="analisis-accordion-item" style="border-left-color:#8e44ad;">
+                <div class="step-header"><strong>✅ Criterios para evaluar el uso de IA en el aula</strong><span class="toggle-icon">+</span></div>
+                <div class="step-details">
+                    <div style="overflow-x:auto;">
+                        <table class="table table-bordered table-striped">
+                            <thead class="table-light"><tr><th>Criterio</th><th>Excelente (2)</th><th>Satisfactorio (1.5)</th><th>Insuficiente (1)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Análisis con IA</td><td>Integra y evalúa críticamente respuestas de IA</td><td>Usa IA con supervisión básica</td><td>Dependencia sin análisis</td></tr>
+                                <tr><td>Fundamentación teórica</td><td>Relaciona constructivismo y conectivismo</td><td>Menciona teorías sin profundidad</td><td>Ausencia de marco teórico</td></tr>
+                                <tr><td>Uso ético</td><td>Cita y evita plagio, reflexiona sobre sesgos</td><td>Declaración de uso de IA</td><td>No declara ni evalúa ética</td></tr>
+                                <tr><td>Resultados</td><td>Evidencias claras de aprendizaje autónomo</td><td>Resultados generales</td><td>Sin evidencia de mejora</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tip-auditoria mt-2">🔍 Referencia basada en rúbrica institucional y buenas prácticas con IA.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLAN DE ACCIÓN (intervención / recomendaciones) con modales -->
+        <section id="plan">
+            <h2 class="section-title title-aplicabilidad">⚙️ Plan de acción para implementar IA</h2>
+            <p class="text-center text-muted mb-4">(Haz clic en cada tarjeta para ver estrategias concretas)</p>
+            <div class="plan-grid">
+                <div class="card-custom plan-item" data-bs-toggle="modal" data-bs-target="#modalCapacitacion"><i class="fa fa-graduation-cap"></i> <strong>Capacitación docente</strong></div>
+                <div class="card-custom plan-item" data-bs-toggle="modal" data-bs-target="#modalDiseno"><i class="fa fa-pencil-square-o"></i> <strong>Diseño de actividades</strong></div>
+                <div class="card-custom plan-item" data-bs-toggle="modal" data-bs-target="#modalEtica"><i class="fa fa-handshake-o"></i> <strong>Protocolo ético de IA</strong></div>
+                <div class="card-custom plan-item" data-bs-toggle="modal" data-bs-target="#modalEvaluacion"><i class="fa fa-trophy"></i> <strong>Evaluación formativa</strong></div>
+            </div>
+        </section>
+
+        <!-- INDICADORES DE ÉXITO (Resultados esperados) -->
+        <section>
+            <h2 class="section-title title-exito">📈 Indicadores de éxito (resultados esperados)</h2>
+            <div class="exito-grid">
+                <div class="card-custom exito-card"><strong>➕ +80%</strong><br>estudiantes con pensamiento crítico mejorado</div>
+                <div class="card-custom exito-card"><strong>📉 -60%</strong><br>dependencia excesiva de IA tras formación</div>
+                <div class="card-custom exito-card"><strong>📈 ↑ 30%</strong><br>calidad en trabajos de investigación</div>
+                <div class="card-custom exito-card"><strong>🤖 100%</strong><br>uso ético declarado y reflexivo</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>🫵 “La IA no reemplaza al docente, lo potencia. Integrar tecnología con pedagogía crítica.”</p>
+            <small>Estrategia analizada bajo enfoque constructivista-conectivista · Manual interactivo</small>
+        </footer>
+    </div>
+</div>
+
+<!-- MODALES PLAN DE ACCIÓN -->
+<div class="modal fade" id="modalCapacitacion" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">🎓 Capacitación docente en IA</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ul><li>Talleres prácticos: prompt engineering, verificación de fuentes.</li><li>Comunidades de práctica docente.</li><li>Uso de herramientas como Copilot, ChatGPT, Gemini con fines pedagógicos.</li></ul><div class="tip-auditoria">⚡ Tip: generar rúbricas con IA y validarlas en grupo.</div></div></div></div></div>
+<div class="modal fade" id="modalDiseno" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">✏️ Diseño de actividades mediadas por IA</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ul><li>ABP con asistente virtual para generar preguntas.</li><li>Debates críticos sobre respuestas de IA.</li><li>Producción de ensayos donde se compare resultado humano vs IA.</li></ul><div class="tip-auditoria">💡 Ejemplo: “mejora el siguiente texto usando IA, explica cada cambio”</div></div></div></div></div>
+<div class="modal fade" id="modalEtica" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">📜 Protocolo ético de uso de IA</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ul><li>Declaración obligatoria de herramientas de IA utilizadas.</li><li>Política de citación y paráfrasis.</li><li>Sensibilización sobre sesgos algorítmicos.</li></ul><div class="tip-auditoria">⚡ Recomendación: rúbrica con ítem “uso responsable de IA”.</div></div></div></div></div>
+<div class="modal fade" id="modalEvaluacion" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">📊 Evaluación formativa con IA</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ul><li>Portafolio digital con evidencias de proceso.</li><li>Autoevaluación usando listas de cotejo generadas por IA.</li><li>Retroalimentación personalizada asistida.</li></ul><div class="tip-auditoria">💡 Medir no solo el producto final sino la capacidad de mejora.</div></div></div></div></div>
+
+<!-- MODAL CRÉDITOS -->
+<div class="modal fade modal-creditos" id="creditosModal" tabindex="-1" data-bs-backdrop="static"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="fa fa-id-card"></i> Créditos Institucionales</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="credito-item"><div class="credito-icon"><i class="fa fa-user-circle"></i></div><div class="credito-text"><strong>Ing. Héctor L. Pérez Ramírez</strong><br>Autor & Devs.</div></div><div class="credito-item"><div class="credito-icon"><i class="fa fa-chalkboard-teacher"></i></div><div class="credito-text"><strong>Docente a cargo:</strong> Dra. Rubí Nabile Ramírez Escobedo</div></div><div class="credito-item"><div class="credito-icon"><i class="fa fa-graduation-cap"></i></div><div class="credito-text"><strong>Didáctica</strong><br>Análisis didáctico de una estrategia innovadora</div></div><div class="credito-item"><div class="credito-icon"><i class="fa fa-calendar-check-o"></i></div><div class="credito-text"><strong>Fecha de elaboración:</strong> 26-abr-26</div></div></div></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    (function() {
+        // Efecto girar + descripción en tarjetas de estrategia (similar a problemas)
+        const estrategiaCards = document.querySelectorAll('.estrategia-card');
+        estrategiaCards.forEach(card => {
+            const originalHtml = card.innerHTML;
+            const desc = card.getAttribute('data-desc');
+            if (desc) {
+                card.addEventListener('mouseenter', function() {
+                    this.classList.add('rotate-desc-active');
+                    this.innerHTML = `<span class="desc-text">📌 ${desc}</span>`;
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.classList.remove('rotate-desc-active');
+                    this.innerHTML = originalHtml;
+                });
+            }
+        });
+
+        // Acordeón para análisis didáctico
+        const accordionItems = document.querySelectorAll('.analisis-accordion-item');
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.step-header');
+            const details = item.querySelector('.step-details');
+            const icon = header.querySelector('.toggle-icon');
+            header.addEventListener('click', () => {
+                const isOpen = details.classList.contains('show');
+                document.querySelectorAll('.step-details').forEach(d => {
+                    if(d !== details && d.classList.contains('show')) {
+                        d.classList.remove('show');
+                        const parent = d.closest('.analisis-accordion-item');
+                        if(parent) parent.querySelector('.toggle-icon').textContent = '+';
+                    }
+                });
+                if(!isOpen) {
+                    details.classList.add('show');
+                    icon.textContent = '−';
+                } else {
+                    details.classList.remove('show');
+                    icon.textContent = '+';
+                }
+            });
+        });
+
+        // Active link scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.mcd-menu li a');
+        function setActiveLink() {
+            let current = '';
+            const scrollPos = window.scrollY + 120;
+            sections.forEach(section => {
+                if(scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight)
+                    current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if(href === `#${current}` || (current === '' && href === '#')) link.classList.add('active');
+                else if(current === '' && href === '#') link.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', setActiveLink);
+        window.addEventListener('load', setActiveLink);
+        
+        document.querySelectorAll('.mcd-menu li a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId && targetId !== '#') {
+                    const target = document.querySelector(targetId);
+                    if(target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        history.pushState(null, null, targetId);
+                        setActiveLink();
+                    }
+                } else if(targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    document.querySelector('.mcd-menu li a[href="#"]').classList.add('active');
+                }
+            });
+        });
+
+        // Modal créditos hover
+        const profileItem = document.getElementById('profileHoverItem');
+        const modalElement = document.getElementById('creditosModal');
+        let modalInstance = modalElement ? new bootstrap.Modal(modalElement, { keyboard: true, backdrop: true }) : null;
+        let timeout;
+        if(profileItem && modalInstance) {
+            profileItem.addEventListener('mouseenter', () => {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => modalInstance.show(), 120);
+            });
+            profileItem.addEventListener('mouseleave', () => clearTimeout(timeout));
+        }
+        // Estilo para descripción rotativa
+        const style = document.createElement('style');
+        style.textContent = `.rotate-desc-active { transform: rotate(1deg) scale(1.02); background: #ffeaea; box-shadow: 0 15px 25px rgba(0,0,0,0.1); } .desc-text { display: block; font-weight: 500; }`;
+        document.head.appendChild(style);
+    })();
+</script>
+</body>
+</html>
